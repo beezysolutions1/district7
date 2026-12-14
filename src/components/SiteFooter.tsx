@@ -148,7 +148,6 @@ export default function SiteFooter() {
                   <ArrowUpRight className="w-3 h-3 text-neutral-500" />
                 </a>
               </div>
-              3333333
             </div>
 
             {/* Vyttila */}
