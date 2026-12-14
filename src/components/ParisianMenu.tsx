@@ -55,8 +55,6 @@ const dulceShowcaseImages = [
 ];
 
 export default function ParisianMenu() {
-  const airmenusUrl = 'https://airmenus.in/district7/order/Dine-In/Seasonal%20Menu?sId=1216136';
-
   return (
     <section id="menu" className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-full overflow-hidden border-t border-stone-200/80 bg-[#FAF8F5]">
       {/* Atmosphere Background Scrim */}
@@ -82,30 +80,6 @@ export default function ParisianMenu() {
           <p className="text-stone-500 text-xs sm:text-sm tracking-wide font-light">
             Handmade Daily • Kadavanthra &amp; Vyttila Hubs
           </p>
-        </div>
-
-        {/* Airmenus Live Digital Ordering Action Banner */}
-        <div className="mb-10 sm:mb-12 bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1.5 text-center md:text-left">
-            <h3 className="font-playfair text-2xl sm:text-3xl text-neutral-900 font-normal">
-              Explore Full Menu &amp; Live Prices on Airmenus
-            </h3>
-            <p className="text-stone-500 text-xs sm:text-sm font-light max-w-xl">
-              Browse complete real-time pricing, daily chef specials, and custom cake selections directly on our official Airmenus portal.
-            </p>
-          </div>
-
-          <div className="flex items-center justify-center w-full md:w-auto shrink-0">
-            <a
-              href={airmenusUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-neutral-950 hover:bg-neutral-800 text-white px-8 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-[0.08em] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-neutral-950/10 text-center"
-            >
-              <span>Open Airmenus Digital Menu</span>
-              <ArrowUpRight className="w-4 h-4 text-neutral-400" />
-            </a>
-          </div>
         </div>
 
         {/* Pure Food Photography Grid (Images Only, No Name / Price / Text Clutter) */}
@@ -147,15 +121,6 @@ export default function ParisianMenu() {
             >
               <span>Order via WhatsApp</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-stone-500" />
-            </a>
-            <a
-              href={airmenusUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-xs tracking-wider transition-all duration-200 shadow-sm font-medium text-center"
-            >
-              <span>Order on Airmenus</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>

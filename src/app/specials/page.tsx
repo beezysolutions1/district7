@@ -5,8 +5,9 @@ import SpecialsShowcase from '../../components/SpecialsShowcase';
 import { Sparkles } from 'lucide-react';
 
 export const metadata = {
-  title: 'Special Events, Dishes & Offers - District 7 Kochi',
-  description: 'Discover events, seasonal chef specials, limited-time offers, and exclusive items across District 7 Encore, Restro Cafe, and Dulce Patisserie in Kochi.',
+  title: 'Special Events, Exotic Plum Cake & Limited Releases - District 7 Kochi',
+  description:
+    'Discover the limited-edition 18-month matured Exotic Plum Cake, seasonal chef creations, events, and exclusive offers across District 7 Encore, Restro Cafe, and Dulce in Kochi.',
 };
 
 export default function SpecialsPage() {
@@ -16,29 +17,27 @@ export default function SpecialsPage() {
 
       <main className="flex-1">
         {/* Editorial Hero Banner */}
-        <section className="relative w-full bg-[#111111] text-white overflow-hidden">
-          <div className="relative h-[55vh] min-h-[420px] w-full flex items-center justify-center">
-            {/* Background image */}
+        <section className="relative w-full bg-[#0F0B09] text-white overflow-hidden">
+          <div className="relative h-[58vh] min-h-[440px] w-full flex items-center justify-center">
             <img
-              src="/images/gallery/d7-ambient-dining-hall.jpg"
-              alt="District 7 Special Events, Dishes and Offers"
-              className="absolute inset-0 w-full h-full object-cover opacity-35 scale-100 hover:scale-105 transition-transform duration-1000 ease-out"
+              src="/specials/plum-cake/plum-cake-candlelight.jpg"
+              alt="District 7 Exotic Plum Cake and Seasonal Specials"
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-45 scale-100 hover:scale-105 transition-transform duration-1000 ease-out"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/65" />
 
-            {/* Hero text */}
-            <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-4">
-              <div className="inline-flex items-center space-x-2 border-y border-white/20 py-1 px-5 mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                <span className="text-[11px] uppercase tracking-[0.3em] text-neutral-300 font-light">
-                  Events • Specials • Offers • Limited Items
+            <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-4 pt-12">
+              <div className="inline-flex items-center space-x-2 border-y border-amber-300/30 py-1.5 px-6 mb-2">
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <span className="text-[11px] uppercase tracking-[0.32em] text-amber-100/90 font-light">
+                  Festive Edition • Events • Limited Releases
                 </span>
               </div>
               <h1 className="font-playfair text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-[1.15]">
                 Specials &amp; Events
               </h1>
               <p className="max-w-2xl mx-auto text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
-                Live events, seasonal chef’s creations, exclusive offers, and limited-edition drops across Kadavanthra &amp; Vyttila.
+                Curated limited-edition festive drops, signature seasonal creations, and exclusive experiences across District 7 in Kadavanthra &amp; Vyttila.
               </p>
             </div>
           </div>

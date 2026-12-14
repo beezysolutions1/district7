@@ -105,36 +105,15 @@ export default function EncoreMenu() {
           ))}
         </div>
 
-        {/* Bottom Concierge & Reservation Card */}
-        <div className="mt-12 sm:mt-16 rounded-2xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center sm:text-left">
+        {/* Bottom Concierge & Venue Hours Card */}
+        <div className="mt-12 sm:mt-16 rounded-2xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-xs flex items-center justify-center text-center">
+          <div className="space-y-1">
             <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-stone-400 font-medium block">
               Late-Night Dining Sanctuary
             </span>
             <p className="text-stone-700 text-xs sm:text-sm font-light">
               Open Daily 12:00 PM – 2:00 AM • Kadavanthra, Kochi
             </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto shrink-0">
-            <a
-              href="https://wa.me/917736030777?text=Hi%20District%207%20Encore%2C%20I%20would%20like%20to%20reserve%20a%20table."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-full bg-white border border-stone-300 hover:bg-stone-50 text-neutral-900 text-xs tracking-wider transition-colors shadow-xs font-medium text-center"
-            >
-              <span>Reserve a Table</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-stone-500" />
-            </a>
-            <a
-              href={airmenusUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-xs tracking-wider transition-all duration-200 shadow-sm font-medium text-center"
-            >
-              <span>Order on Airmenus</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
       </div>

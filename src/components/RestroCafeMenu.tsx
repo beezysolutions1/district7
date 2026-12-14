@@ -1,12 +1,13 @@
 'use client';
 
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Star } from 'lucide-react';
 
-const restroCulinaryShowcaseImages = [
+const restroCulinaryShowcaseImages: { url: string; alt: string; badge?: string }[] = [
   {
     url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241115-WA0016.jpg',
     alt: 'District 7 Signature Steaks & Sizzlers',
+    badge: 'Bestseller',
   },
   {
     url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG_20210320_235934.jpg',
@@ -99,42 +100,29 @@ export default function RestroCafeMenu() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
               />
+              {image.badge && (
+                <div className="absolute top-3.5 left-3.5 z-10 inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-white shadow-md">
+                  <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                  <span className="text-[10px] uppercase tracking-[0.2em] font-medium">
+                    {image.badge}
+                  </span>
+                </div>
+              )}
               {/* Subtle ambient gradient overlay on hover */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             </div>
           ))}
         </div>
 
-        {/* Bottom Concierge & Reservation Card */}
-        <div className="mt-12 sm:mt-16 rounded-2xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center sm:text-left">
+        {/* Bottom Concierge & Venue Hours Card */}
+        <div className="mt-12 sm:mt-16 rounded-2xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-xs flex items-center justify-center text-center">
+          <div className="space-y-1">
             <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-stone-400 font-medium block">
               Late-Night Vibe &amp; Restro Cafe
             </span>
             <p className="text-stone-700 text-xs sm:text-sm font-light">
               Open Daily 12:00 PM – 3:00 AM • Vyttila, Kochi
             </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto shrink-0">
-            <a
-              href="https://wa.me/917736030777?text=Hi%20District%207%20Restro%20Cafe%2C%20I%20would%20like%20to%20reserve%20a%20table."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-full bg-white border border-stone-300 hover:bg-stone-50 text-neutral-900 text-xs tracking-wider transition-colors shadow-xs font-medium text-center"
-            >
-              <span>Reserve a Table</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-stone-500" />
-            </a>
-            <a
-              href={airmenusUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-xs tracking-wider transition-all duration-200 shadow-sm font-medium text-center"
-            >
-              <span>Order on Airmenus</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
       </div>

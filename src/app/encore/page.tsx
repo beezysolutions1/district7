@@ -1,34 +1,13 @@
 import React from 'react';
 import SiteHeader from '../../components/SiteHeader';
 import SiteFooter from '../../components/SiteFooter';
-import EditorialGallery from '../../components/EditorialGallery';
 import EncoreMenu from '../../components/EncoreMenu';
-import { ArrowDown, MapPin, Clock, Phone, Navigation, ArrowUpRight } from 'lucide-react';
+import { MapPin, Clock, Phone, Navigation, ArrowUpRight } from 'lucide-react';
 
 export const metadata = {
   title: 'Open Late Night, Steaks in Kochi, Restaurant in Kochi - d7ventures.com - Ernakulam, Kerala',
   description: 'Welcome to D7 Encore. Multi cuisines restaurant open late night.',
 };
-
-const encoreGalleryImages = [
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241103-WA0046.jpg', alt: 'District 7 Encore Cuisine' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241103-WA0024.jpg', alt: 'District 7 Encore Dish' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241103-WA0048.jpg', alt: 'Encore Dining Presentation' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241103-WA0042.jpg', alt: 'Encore Culinary Art' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241103-WA0006.jpg', alt: 'Encore Plated Dish' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241103-WA0025.jpg', alt: 'Encore Gastronomy Creation' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241103-WA0020.jpg', alt: 'Encore Signature Meal' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2023-12-01-d7cfcc4.jpg', alt: 'Encore Evening Dining' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2024-06-27%203.jpg', alt: 'Encore Summer Special' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2023-08-22.jpg', alt: 'Encore Chef Creation' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2022-04-28.jpg', alt: 'Encore Fine Dining Dish' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2024-08-26.jpg', alt: 'Encore Tasting Menu' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2023-05-04.jpg', alt: 'Encore Kitchen Dish' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2024-06-10.jpg', alt: 'Encore Seasonal Cuisine' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/fb_3314447345498499_1080x1080.jpg', alt: 'Encore Plated Gourmet' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/fb_3185435848399650_537x537.jpg', alt: 'Encore Special Preparation' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/fb_2912743519002219_540x675.jpg', alt: 'Encore Signature Dish' },
-];
 
 export default function EncorePage() {
   return (
@@ -53,8 +32,11 @@ export default function EncorePage() {
                 </span>
               </div>
               <h1 className="font-playfair text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-[1.15]">
-                Welcome to D7 Encore (12 noon to 2 am)
+                Welcome to D7 Encore
               </h1>
+              <p className="text-xs sm:text-sm uppercase tracking-[0.25em] text-neutral-200 font-light">
+                12 Noon to 2 AM
+              </p>
             </div>
           </div>
         </section>
@@ -123,26 +105,6 @@ export default function EncorePage() {
                     Open Till 2:00 AM
                   </span>
                 </div>
-
-                {/* Seamless Action Buttons */}
-                <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <a
-                    href="https://airmenus.in/district7/order/Dine-In/Seasonal%20Menu?sId=1216136"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-neutral-950 text-white hover:bg-neutral-800 px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-[0.08em] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-neutral-950/10"
-                  >
-                    <span>Open Airmenus Digital Menu</span>
-                    <ArrowUpRight className="w-4 h-4 text-neutral-400" />
-                  </a>
-                  <a
-                    href="#menu"
-                    className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-900 px-6 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-[0.08em] transition-colors shadow-xs"
-                  >
-                    <span>View Culinary Showcase</span>
-                    <ArrowDown className="w-4 h-4 text-neutral-500" />
-                  </a>
-                </div>
               </div>
             </div>
           </div>
@@ -150,13 +112,6 @@ export default function EncorePage() {
 
         {/* Curated Main Dishes Menu (Main Dishes Only) */}
         <EncoreMenu />
-
-        {/* Feast Your Eyes with our Finest Cuisine (17 Authentic Images from Old Website) */}
-        <EditorialGallery
-          title="Feast Your Eyes with our Finest Cuisine"
-          subtitle="Encore Culinary Gallery"
-          images={encoreGalleryImages}
-        />
 
         {/* Section 2: Private Events (Editorial Light Warm Aesthetic with Living Ambient Light) */}
         <section className="relative py-20 sm:py-24 bg-[#FAF9F6] border-t border-b border-neutral-200/80 overflow-hidden">
@@ -206,7 +161,7 @@ export default function EncorePage() {
               </h2>
               <div className="w-10 h-px bg-neutral-300" />
               <p className="text-neutral-700 text-base sm:text-lg leading-relaxed font-light pt-2 text-justify sm:text-left">
-                Molecular gastronomy is a culinary movement that blends science and art to create innovative dishes that stimulate the senses. Using techniques like spherification, foaming, frothing and sous-vide cooking, molecular gastronomy transforms ingredients into visually intriguing and palate-pleasing creations. We at EncoreD7 delight in trying to inculcate some of the molecular methods to enhance our various dishes.
+                Molecular gastronomy is a culinary movement that blends science and art to create innovative dishes that stimulate the senses. Using techniques like spherification, foaming, frothing and sous-vide cooking, molecular gastronomy transforms ingredients into visually intriguing and palate-pleasing creations. We at District 7 Encore delight in trying to inculcate some of the molecular methods to enhance our various dishes.
               </p>
             </div>
           </div>

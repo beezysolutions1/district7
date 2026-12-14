@@ -1,34 +1,13 @@
 import React from 'react';
 import SiteHeader from '../../components/SiteHeader';
 import SiteFooter from '../../components/SiteFooter';
-import EditorialGallery from '../../components/EditorialGallery';
 import RestroCafeMenu from '../../components/RestroCafeMenu';
-import { ArrowDown, MapPin, Clock, Phone, Navigation, ArrowUpRight } from 'lucide-react';
+import { MapPin, Clock, Phone, Navigation, ArrowUpRight } from 'lucide-react';
 
 export const metadata = {
   title: 'Restro Cafe - d7ventures.com',
   description: 'Welcome to D7 Restro Cafe in Vyttila, Kochi. Best reviewed Steaks in Kochi.',
 };
-
-const restroCafeGalleryImages = [
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241115-WA0016.jpg', alt: 'Restro Cafe Steak Special' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG-20241115-WA0019.jpg', alt: 'Restro Cafe Fries & Bites' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/PXL_20230625_164312999.jpg', alt: 'Restro Cafe Dine-In Ambiance' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG_20180926_223759_Bokeh.jpg', alt: 'Restro Cafe Late Night Vibe' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG_20210320_235934.jpg', alt: 'Restro Cafe Sizzler' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG20240603175229.jpg', alt: 'Restro Cafe Continental Cuisine' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/PXL_20211113_080116683.jpg', alt: 'Restro Cafe Gathering' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG_20190505_200328.jpg', alt: 'Restro Cafe Burger Delights' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG_20180926_213715_Bokeh.jpg', alt: 'Restro Cafe Table Feast' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG_20180926_204003_Bokeh.jpg', alt: 'Restro Cafe Comfort Food' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/IMG_6747.jpg', alt: 'Restro Cafe Signature Dish' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2023-11-13.jpg', alt: 'Restro Cafe Evening Platter' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2023-11-04.jpg', alt: 'Restro Cafe Pasta & Sauces' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2022-07-06.jpg', alt: 'Restro Cafe Dessert & Beverage' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2021-01-02.jpg', alt: 'Restro Cafe Special Occasion' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/2020-01-15.jpg', alt: 'Restro Cafe Street-Style Feast' },
-  { url: 'https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/fb_2912743519002219_540x675.jpg', alt: 'Restro Cafe Beverage Treat' },
-];
 
 export default function RestroCafePage() {
   return (
@@ -123,26 +102,6 @@ export default function RestroCafePage() {
                     Open Till 3:00 AM
                   </span>
                 </div>
-
-                {/* Integrated Seamless Menu Action */}
-                <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <a
-                    href="https://airmenus.in/district7/order/Dine-In/Seasonal%20Menu?sId=1216136"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-neutral-950 text-white hover:bg-neutral-800 px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-[0.08em] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-neutral-950/10"
-                  >
-                    <span>Open Airmenus Digital Menu</span>
-                    <ArrowUpRight className="w-4 h-4 text-neutral-400" />
-                  </a>
-                  <a
-                    href="#menu"
-                    className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 border border-stone-300 bg-white hover:bg-stone-50 text-neutral-900 px-6 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-[0.08em] transition-colors shadow-xs"
-                  >
-                    <span>View Culinary Showcase</span>
-                    <ArrowDown className="w-4 h-4 text-stone-500" />
-                  </a>
-                </div>
               </div>
             </div>
           </div>
@@ -150,13 +109,6 @@ export default function RestroCafePage() {
 
         {/* Curated House Specials & Signatures (Like Dulce Parisian Menu) */}
         <RestroCafeMenu />
-
-        {/* Feast Your Eyes with our Finest Cuisine (17 Authentic Images from Old Website) */}
-        <EditorialGallery
-          title="Feast Your Eyes with our Finest Cuisine"
-          subtitle="Restro Cafe Visual Feast"
-          images={restroCafeGalleryImages}
-        />
 
         {/* Contact & Google Maps Section */}
         <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-12 border-t border-neutral-200/80">
