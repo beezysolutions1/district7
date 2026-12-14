@@ -36,10 +36,10 @@ export const SPECIALS_DATA: SpecialItem[] = [
   {
     id: 'exotic-plum-cake',
     title: 'Exotic Plum Cake',
-    subtitle: 'Eighteen Months in the Making',
-    tagline: 'One & Half Year Matured Festive Keepsake Edition',
+    subtitle: 'Soft, rich, and baked with love.',
+    tagline: 'Limited Quantity • Available in Half & Full kg Options',
     description:
-      'One & half year matured plum cake melded with honey-infused raisins, dark caramel, candied fruit peels, Arabian dates, tart cherries & warm mulled spices — presented in our limited-edition collectible red & gold festive tin.',
+      'Our Plum Cake is made the traditional way, with fruits soaked in spices and rum-style flavours, slow baked until moist, dark, and full of festive aroma. Every slice is packed with juicy dry fruits, nuts, and warm spices, just the way Christmas should taste. Pre-book now to reserve yours before the batch is gone.',
     image: '/specials/plum-cake/plum-cake-candlelight.jpg',
     videoSrc: '/specials/plum-cake/exotic-plum-cake-reel.mp4',
     gallery: [
@@ -77,7 +77,7 @@ export const SPECIALS_DATA: SpecialItem[] = [
         type: 'image',
         src: '/specials/plum-cake/plum-cake-slice-notes.jpg',
         alt: 'Hand-cut slice of Exotic Plum Cake showing aged fruit and spice crumb',
-        caption: '18-Month Matured Crumb',
+        caption: 'Moist Fruit & Spice Crumb',
       },
       {
         type: 'image',
@@ -87,20 +87,20 @@ export const SPECIALS_DATA: SpecialItem[] = [
       },
     ],
     tastingSpecs: [
-      { label: 'Maturation', value: '18-Month Aged Fruit & Spice Blend' },
-      { label: 'Sweet & Rich Notes', value: 'Honey-Infused Raisins • Dark Caramel • Arabian Dates' },
-      { label: 'Orchard & Spice', value: 'Candied Fruit Peels • Tart Cherries • Mulled Spices' },
-      { label: 'Presentation', value: 'Collectible Red & Gold Festive Tin' },
+      { label: 'Traditional Craft', value: 'Fruits Soaked in Spices & Rum-Style Flavours • Slow Baked' },
+      { label: 'Flavor Profile', value: 'Juicy Dry Fruits • Nuts • Warm Festive Spices' },
+      { label: 'Available Weights', value: 'Half kg (500g) & Full kg (1kg) Collectible Tins' },
+      { label: 'Pickup Location', value: 'District 7, Jawahar Nagar, Kadavanthra' },
     ],
     badge: 'Limited Edition',
     venue: 'District 7 Encore & Dulce',
     category: 'Limited Items',
-    availability: 'Limited Festive Batch • Pre-Orders Open Now',
+    availability: 'Limited Quantity Only • Pre-Book Before Batch Is Gone',
     featured: true,
-    preOrderPhone: '+919526030777',
-    preOrderDisplayPhone: '+91 95260 30777',
+    preOrderPhone: '+917736030777',
+    preOrderDisplayPhone: '+91 77360 30777',
     whatsappMessage:
-      'Hi District 7! I would like to pre-order the Exotic Plum Cake (18-Month Matured Festive Edition).',
+      'Hi District 7! I would like to pre-book the Exotic Plum Cake (Half kg / Full kg).',
     isActive: true,
   },
 ];

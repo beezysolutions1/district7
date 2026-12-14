@@ -7,7 +7,7 @@ import { Sparkles } from 'lucide-react';
 export const metadata = {
   title: 'Special Events, Exotic Plum Cake & Limited Releases - District 7 Kochi',
   description:
-    'Discover the limited-edition 18-month matured Exotic Plum Cake, seasonal chef creations, events, and exclusive offers across District 7 Encore, Restro Cafe, and Dulce in Kochi.',
+    'Discover the limited-edition Exotic Plum Cake, seasonal chef creations, events, and exclusive offers across District 7 Encore, Restro Cafe, and Dulce in Kochi.',
 };
 
 export default function SpecialsPage() {
