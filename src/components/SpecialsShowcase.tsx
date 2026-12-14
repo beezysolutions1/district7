@@ -208,22 +208,6 @@ function AnimatedSpecialSpread({
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
-
-            {(item.contactPhone || item.location) && (
-              <div className="pt-4 border-t border-stone-200/80 space-y-1.5 text-sm text-stone-500 font-light">
-                {item.contactPhone && (
-                  <p>
-                    <a
-                      href={`tel:+91${item.contactPhone.replace(/[^0-9]/g, '')}`}
-                      className="text-neutral-900 hover:text-stone-600 transition-colors font-normal tracking-wide"
-                    >
-                      {item.contactPhone}
-                    </a>
-                  </p>
-                )}
-                {item.location && <p>{item.location}</p>}
-              </div>
-            )}
           </div>
         </div>
       </div>

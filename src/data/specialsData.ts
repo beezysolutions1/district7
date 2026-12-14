@@ -9,8 +9,6 @@ export interface SpecialItem {
   title: string;
   subtitle: string;
   paragraphs: string[];
-  contactPhone?: string;
-  location?: string;
   photos: SpecialPhoto[];
   isActive: boolean;
 }
@@ -25,8 +23,6 @@ export const SPECIALS_DATA: SpecialItem[] = [
       'Our Plum Cake is made the traditional way, with fruits soaked in spices and rum-style flavours, slow baked until moist, dark, and full of festive aroma. Every slice is packed with juicy dry fruits, nuts, and warm spices, just the way Christmas should taste.',
       'Limited Quantity only. Available in half and full kg options. Pre-book now to reserve yours before the batch is gone.',
     ],
-    contactPhone: '7736030777',
-    location: 'District 7, Jawahar Nagar, Kadavanthra',
     photos: [
       {
         url: '/specials/plum-cake/plum-cake-candlelight.jpg',
