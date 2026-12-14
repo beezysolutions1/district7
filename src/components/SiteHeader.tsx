@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Instagram, Facebook } from 'lucide-react';
 
 export default function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -83,7 +83,7 @@ export default function SiteHeader() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center space-x-8 text-[13px] font-medium tracking-[0.08em] uppercase">
+            <nav className="hidden lg:flex items-center space-x-6 xl:space-x-7 text-[13px] font-medium tracking-[0.08em] uppercase">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -110,8 +110,36 @@ export default function SiteHeader() {
               ))}
             </nav>
 
-            {/* Quick Action Button */}
+            {/* Social Links & Quick Action Button */}
             <div className="hidden sm:flex items-center space-x-3">
+              <div className="flex items-center space-x-1.5 pr-1">
+                <a
+                  href="https://www.instagram.com/district7kochi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="District 7 on Instagram"
+                  className={`p-2 rounded-full border transition-all duration-200 ${
+                    scrolled
+                      ? 'border-neutral-300 text-neutral-700 hover:border-neutral-900 hover:text-neutral-900 hover:bg-neutral-100'
+                      : 'border-white/30 text-white/90 hover:border-white hover:text-white hover:bg-white/10 backdrop-blur-xs'
+                  }`}
+                >
+                  <Instagram className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://www.facebook.com/D7Cochin/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="District 7 on Facebook"
+                  className={`p-2 rounded-full border transition-all duration-200 ${
+                    scrolled
+                      ? 'border-neutral-300 text-neutral-700 hover:border-neutral-900 hover:text-neutral-900 hover:bg-neutral-100'
+                      : 'border-white/30 text-white/90 hover:border-white hover:text-white hover:bg-white/10 backdrop-blur-xs'
+                  }`}
+                >
+                  <Facebook className="w-3.5 h-3.5" />
+                </a>
+              </div>
               <a
                 href="https://wa.me/917736030777"
                 target="_blank"
@@ -170,7 +198,29 @@ export default function SiteHeader() {
                   ))}
                 </nav>
 
-                <div className="pt-4 border-t border-white/10">
+                <div className="pt-4 border-t border-white/10 space-y-3">
+                  <div className="flex items-center justify-center space-x-3">
+                    <a
+                      href="https://www.instagram.com/district7kochi"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="District 7 on Instagram"
+                      className="flex-1 flex items-center justify-center space-x-2 min-h-[42px] py-2.5 rounded-full border border-white/20 text-neutral-200 hover:text-white hover:bg-white/10 text-xs uppercase tracking-wider transition-colors"
+                    >
+                      <Instagram className="w-4 h-4" />
+                      <span>Instagram</span>
+                    </a>
+                    <a
+                      href="https://www.facebook.com/D7Cochin/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="District 7 on Facebook"
+                      className="flex-1 flex items-center justify-center space-x-2 min-h-[42px] py-2.5 rounded-full border border-white/20 text-neutral-200 hover:text-white hover:bg-white/10 text-xs uppercase tracking-wider transition-colors"
+                    >
+                      <Facebook className="w-4 h-4" />
+                      <span>Facebook</span>
+                    </a>
+                  </div>
                   <a
                     href="https://wa.me/917736030777"
                     target="_blank"
