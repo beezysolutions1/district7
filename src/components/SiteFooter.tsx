@@ -195,8 +195,13 @@ export default function SiteFooter() {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-3 font-light text-center sm:text-left">
-          <div>
-            © {currentYear} District 7 Hospitality Ventures (d7ventures.com). All rights reserved.
+          <div className="space-y-1">
+            <div>
+              © {currentYear} District 7 Hospitality Ventures (d7ventures.com). All rights reserved.
+            </div>
+            <div className="text-[11px] text-neutral-400">
+              District 7 Encore is a legal unit of D7 VENTURES PRIVATE LIMITED.
+            </div>
           </div>
           <div className="flex items-center space-x-2 text-neutral-500">
             <span>Kochi, Kerala</span>
