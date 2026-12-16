@@ -80,6 +80,20 @@ export const SPECIALS_DATA: SpecialItem[] = [
     media: [
       {
         type: 'image',
+        url: '/specials/raclette/raclette-pour.jpg',
+        alt: 'Melted Swiss Raclette cheese scraped tableside onto sizzling steak at District 7 Encore',
+      },
+    ],
+    ribbonMedia: [
+      {
+        type: 'video',
+        url: '/specials/raclette/reels/DgPu8kFJLIT.mp4',
+        poster: '/specials/raclette/raclette-scrape-1.jpg',
+        alt: 'District 7 chef presenting and scraping melted Swiss Raclette tableside',
+        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DgPu8kFJLIT/',
+      },
+      {
+        type: 'image',
         url: '/specials/raclette/raclette-collab.jpg',
         alt: 'Freshly scraped Swiss Raclette over seared steak, wedges and greens at District 7',
       },
@@ -96,33 +110,14 @@ export const SPECIALS_DATA: SpecialItem[] = [
       },
       {
         type: 'video',
-        url: '/specials/raclette/reels/DgPu8kFJLIT.mp4',
-        alt: 'District 7 chef presenting and scraping melted Swiss Raclette tableside',
-        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DgPu8kFJLIT/',
-      },
-    ],
-    ribbonMedia: [
-      {
-        type: 'image',
-        url: '/specials/raclette/raclette-pour.jpg',
-        alt: 'Melted Swiss Raclette cheese scraped tableside onto sizzling steak',
-      },
-      {
-        type: 'video',
-        url: '/specials/raclette/reels/DfrvvbChDyc.mp4',
-        alt: 'Raclette wheel melting under the Swiss heater at District 7 Encore',
-        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DfrvvbChDyc/',
+        url: '/specials/raclette/reels/De_6v1QBRLV.mp4',
+        alt: 'Introducing Swiss Raclette at District 7 Kochi reel',
+        instagramUrl: 'https://www.instagram.com/district7kochi/reel/De_6v1QBRLV/',
       },
       {
         type: 'image',
         url: '/specials/raclette/raclette-scrape-1.jpg',
         alt: 'District 7 chef presenting the melted Swiss Raclette wheel tableside',
-      },
-      {
-        type: 'video',
-        url: '/specials/raclette/reels/De_6v1QBRLV.mp4',
-        alt: 'Introducing Swiss Raclette at District 7 Kochi reel',
-        instagramUrl: 'https://www.instagram.com/district7kochi/reel/De_6v1QBRLV/',
       },
     ],
     isActive: true,

@@ -263,7 +263,9 @@ function SpecialSection({
         <div className="mt-14 sm:mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             className={`grid grid-cols-1 sm:grid-cols-2 ${
-              item.ribbonMedia.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+              item.ribbonMedia.length === 3 || item.ribbonMedia.length === 6
+                ? 'lg:grid-cols-3'
+                : 'lg:grid-cols-4'
             } gap-5 sm:gap-6`}
           >
             {item.ribbonMedia.map((media) =>
