@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { SPECIALS_DATA, SpecialItem, SpecialPhoto } from '../data/specialsData';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, Instagram, ArrowUpRight } from 'lucide-react';
 
 function AnimatedSpecialSpread({
   item,
@@ -216,6 +216,45 @@ function AnimatedSpecialSpread({
             </div>
           </div>
         </div>
+
+        {/* Optional Auto-Playing Reels Strip */}
+        {item.reels && item.reels.length > 0 && (
+          <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-sm sm:max-w-none mx-auto">
+            {item.reels.map((reel) => (
+              <a
+                key={reel.id}
+                href={reel.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative rounded-2xl overflow-hidden bg-neutral-950 aspect-[9/16] flex flex-col justify-between border border-stone-200/90 shadow-md hover:shadow-2xl transition-all duration-500"
+              >
+                <video
+                  src={reel.videoSrc}
+                  poster={reel.poster}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+
+                <div className="relative z-10 p-4 flex justify-end">
+                  <div className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-black/70 transition-all duration-300">
+                    <Instagram className="w-4 h-4" />
+                  </div>
+                </div>
+
+                <div className="relative z-10 p-4 flex justify-between items-end">
+                  <span className="inline-flex items-center space-x-1.5 text-[10px] font-mono uppercase tracking-widest text-white bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 group-hover:bg-black/75 group-hover:border-white/30 transition-all duration-300 shadow-sm">
+                    <span>View Reel</span>
+                    <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

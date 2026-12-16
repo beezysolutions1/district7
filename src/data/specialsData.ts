@@ -3,6 +3,13 @@ export interface SpecialPhoto {
   alt: string;
 }
 
+export interface SpecialReel {
+  id: string;
+  url: string;
+  videoSrc: string;
+  poster: string;
+}
+
 export interface SpecialItem {
   id: string;
   eyebrow: string;
@@ -10,6 +17,7 @@ export interface SpecialItem {
   subtitle: string;
   paragraphs: string[];
   photos: SpecialPhoto[];
+  reels?: SpecialReel[];
   isActive: boolean;
 }
 
@@ -76,6 +84,32 @@ export const SPECIALS_DATA: SpecialItem[] = [
       {
         url: '/specials/raclette/raclette-scrape-1.jpg',
         alt: 'District 7 chef presenting the melted Swiss Raclette wheel tableside',
+      },
+    ],
+    reels: [
+      {
+        id: 'DfzZzODpIxL',
+        url: 'https://www.instagram.com/district7kochi/reel/DfzZzODpIxL/',
+        videoSrc: '/specials/raclette/reels/DfzZzODpIxL.mp4',
+        poster: '/specials/raclette/raclette-pour.jpg',
+      },
+      {
+        id: 'DgPu8kFJLIT',
+        url: 'https://www.instagram.com/district7kochi/reel/DgPu8kFJLIT/',
+        videoSrc: '/specials/raclette/reels/DgPu8kFJLIT.mp4',
+        poster: '/specials/raclette/raclette-scrape-1.jpg',
+      },
+      {
+        id: 'DfrvvbChDyc',
+        url: 'https://www.instagram.com/district7kochi/reel/DfrvvbChDyc/',
+        videoSrc: '/specials/raclette/reels/DfrvvbChDyc.mp4',
+        poster: '/specials/raclette/raclette-scrape-2.jpg',
+      },
+      {
+        id: 'De_6v1QBRLV',
+        url: 'https://www.instagram.com/district7kochi/reel/De_6v1QBRLV/',
+        videoSrc: '/specials/raclette/reels/De_6v1QBRLV.mp4',
+        poster: '/specials/raclette/raclette-collab.jpg',
       },
     ],
     isActive: true,
