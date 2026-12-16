@@ -4,6 +4,9 @@ export interface SpecialMedia {
   alt: string;
   poster?: string;
   instagramUrl?: string;
+  fit?: 'cover' | 'contain';
+  objectPosition?: string;
+  bgClass?: string;
 }
 
 export interface SpecialItem {
@@ -12,7 +15,6 @@ export interface SpecialItem {
   title: string;
   subtitle: string;
   paragraphs: string[];
-  frameAspect?: '4/5' | '9/16';
   media: SpecialMedia[];
   ribbonMedia: SpecialMedia[];
   isActive: boolean;
@@ -60,6 +62,8 @@ export const SPECIALS_DATA: SpecialItem[] = [
         type: 'image',
         url: '/specials/plum-cake/plum-cake-hero-seal.jpg',
         alt: 'District 7 Encore Exotic Plum Cake keepsake tin edition',
+        fit: 'contain',
+        bgClass: 'bg-[#140B09]',
       },
       {
         type: 'image',
@@ -78,49 +82,40 @@ export const SPECIALS_DATA: SpecialItem[] = [
       'Somewhere in Switzerland, a tradition was born. Now, Kochi gets its first taste — an iconic Swiss cheese culture, brought all the way from Switzerland to Kerala for the very first time. Imported, indulgent, and unforgettable.',
       'Our chef brings the magic of Raclette to life tableside, one delicious scrape at a time — authentic Alpine goodness with a savory, nutty finish and a golden, velvety melt. Available for a limited time only.',
     ],
-    frameAspect: '9/16',
     media: [
       {
         type: 'image',
         url: '/specials/raclette/raclette-collab.jpg',
         alt: 'Freshly scraped Swiss Raclette over seared steak, wedges and greens at District 7',
+        objectPosition: 'object-bottom',
       },
     ],
     ribbonMedia: [
+      {
+        type: 'image',
+        url: '/specials/raclette/raclette-pour.jpg',
+        alt: 'Melted Swiss Raclette cheese scraped tableside onto sizzling steak at District 7 Encore',
+        objectPosition: 'object-[50%_72%]',
+      },
+      {
+        type: 'video',
+        url: '/specials/raclette/reels/DfzZzODpIxL.mp4',
+        poster: '/specials/raclette/raclette-pour.jpg',
+        alt: 'Melted Swiss Raclette cheese melt and drizzle reel at District 7 Encore',
+        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DfzZzODpIxL/',
+      },
+      {
+        type: 'image',
+        url: '/specials/raclette/raclette-scrape-2.jpg',
+        alt: 'Authentic Swiss Raclette cheese wheel melting under the raclette heater at District 7 Encore',
+        objectPosition: 'object-center',
+      },
       {
         type: 'video',
         url: '/specials/raclette/reels/DgPu8kFJLIT.mp4',
         poster: '/specials/raclette/raclette-scrape-1.jpg',
         alt: 'District 7 chef presenting and scraping melted Swiss Raclette tableside',
         instagramUrl: 'https://www.instagram.com/district7kochi/reel/DgPu8kFJLIT/',
-      },
-      {
-        type: 'image',
-        url: '/specials/raclette/raclette-pour.jpg',
-        alt: 'Melted Swiss Raclette cheese scraped tableside onto sizzling steak at District 7 Encore',
-      },
-      {
-        type: 'video',
-        url: '/specials/raclette/reels/DfrvvbChDyc.mp4',
-        poster: '/specials/raclette/raclette-scrape-2.jpg',
-        alt: 'Raclette wheel melting under the Swiss heater at District 7 Encore',
-        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DfrvvbChDyc/',
-      },
-      {
-        type: 'image',
-        url: '/specials/raclette/raclette-scrape-2.jpg',
-        alt: 'Authentic Swiss Raclette cheese wheel melting under the raclette heater at District 7 Encore',
-      },
-      {
-        type: 'video',
-        url: '/specials/raclette/reels/De_6v1QBRLV.mp4',
-        alt: 'Introducing Swiss Raclette at District 7 Kochi reel',
-        instagramUrl: 'https://www.instagram.com/district7kochi/reel/De_6v1QBRLV/',
-      },
-      {
-        type: 'image',
-        url: '/specials/raclette/raclette-scrape-1.jpg',
-        alt: 'District 7 chef presenting the melted Swiss Raclette wheel tableside',
       },
     ],
     isActive: true,

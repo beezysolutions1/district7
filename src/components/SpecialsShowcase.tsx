@@ -102,50 +102,32 @@ function SpecialSection({
 
   return (
     <section
-      className={`w-full pt-16 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 overflow-hidden ${
+      className={`w-full py-16 sm:py-24 lg:py-28 overflow-hidden ${
         isWhiteSection ? 'bg-white' : 'bg-[#FAF9F6] border-y border-stone-200/80'
       }`}
     >
       {/* Top 2-Column Editorial Spread */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Animated Media Frame */}
+          {/* Symmetrical Editorial Frame (380px x 570px 2:3 Portrait) */}
           <div className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
-            {baseMedia.length === 1 ? (
-              <div
-                onClick={() => {
-                  if (activeSlide.type === 'image') {
-                    onInspectPhoto(activeSlide);
-                  }
-                }}
-                className="w-fit mx-auto rounded-2xl overflow-hidden bg-white p-2 border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] group cursor-zoom-in"
-              >
-                <img
-                  src={activeSlide.url}
-                  alt={activeSlide.alt}
-                  className="h-[420px] sm:h-[520px] w-auto max-w-full object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-                />
-              </div>
-            ) : (
-              <div
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleTouchEnd}
-                onClick={() => {
-                  if (activeSlide.type === 'image') {
-                    onInspectPhoto(activeSlide);
-                  }
-                }}
-                className={`relative mx-auto rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
-                  item.frameAspect === '9/16'
-                    ? 'aspect-[9/16] max-w-[330px] sm:max-w-[360px]'
-                    : 'aspect-[2/3] max-w-[340px] sm:max-w-[380px]'
-                } ${activeSlide.type === 'image' ? 'cursor-zoom-in' : ''}`}
-                role="region"
-                aria-label={`${item.title} visual showcase`}
-              >
+            <div
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+              onClick={() => {
+                if (activeSlide.type === 'image') {
+                  onInspectPhoto(activeSlide);
+                }
+              }}
+              className={`relative aspect-[2/3] max-w-[340px] sm:max-w-[380px] mx-auto rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
+                activeSlide.type === 'image' ? 'cursor-zoom-in' : ''
+              }`}
+              role="region"
+              aria-label={`${item.title} visual showcase`}
+            >
               <div
                 className={`flex w-full h-full ${
                   disableTransition
@@ -158,7 +140,9 @@ function SpecialSection({
                 {slides.map((slide, idx) => (
                   <div
                     key={`${slide.url}-${idx}`}
-                    className="min-w-full w-full h-full relative shrink-0 overflow-hidden"
+                    className={`min-w-full w-full h-full relative shrink-0 overflow-hidden ${
+                      slide.bgClass || ''
+                    }`}
                   >
                     {slide.type === 'video' ? (
                       <video
@@ -174,7 +158,9 @@ function SpecialSection({
                       <img
                         src={slide.url}
                         alt={slide.alt}
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000 ease-out"
+                        className={`w-full h-full ${
+                          slide.fit === 'contain' ? 'object-contain' : 'object-cover'
+                        } ${slide.objectPosition || 'object-center'} group-hover:scale-[1.03] transition-transform duration-1000 ease-out`}
                         loading={idx < 2 ? 'eager' : 'lazy'}
                       />
                     )}
@@ -182,7 +168,9 @@ function SpecialSection({
                 ))}
               </div>
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent z-10" />
+              {baseMedia.length > 1 && (
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent z-10" />
+              )}
 
               {activeSlide.type === 'video' && activeSlide.instagramUrl && (
                 <a
@@ -244,8 +232,7 @@ function SpecialSection({
                   ))}
                 </div>
               )}
-              </div>
-            )}
+            </div>
           </div>
 
           {/* Pure Editorial Writeup */}
@@ -277,13 +264,9 @@ function SpecialSection({
         </div>
       </div>
 
-      {/* Dedicated Non-Repeating Showcase Row Directly Below This Section */}
+      {/* Uniform 4-Column Non-Repeating Showcase Row Directly Below */}
       {item.ribbonMedia.length > 0 && (
-        <div
-          className={`mt-14 sm:mt-20 mx-auto px-4 sm:px-6 lg:px-8 ${
-            item.frameAspect === '9/16' ? 'max-w-5xl' : 'max-w-7xl'
-          }`}
-        >
+        <div className="mt-14 sm:mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             className={`grid grid-cols-1 sm:grid-cols-2 ${
               item.ribbonMedia.length === 3 || item.ribbonMedia.length === 6
@@ -298,9 +281,7 @@ function SpecialSection({
                   href={media.instagramUrl || 'https://www.instagram.com/district7kochi'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group relative rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 ${
-                    item.frameAspect === '9/16' ? 'aspect-[9/16]' : 'aspect-[4/5]'
-                  }`}
+                  className="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
                 >
                   <video
                     src={media.url}
@@ -319,14 +300,16 @@ function SpecialSection({
                 <div
                   key={media.url}
                   onClick={() => onInspectPhoto(media)}
-                  className={`group relative rounded-2xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in p-2 ${
-                    item.frameAspect === '9/16' ? 'aspect-[9/16]' : 'aspect-[4/5]'
+                  className={`group relative aspect-[4/5] rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in ${
+                    media.bgClass || 'bg-neutral-950'
                   }`}
                 >
                   <img
                     src={media.url}
                     alt={media.alt}
-                    className="w-full h-full object-cover rounded-xl group-hover:scale-[1.03] transition-transform duration-700 ease-out select-none"
+                    className={`w-full h-full ${
+                      media.fit === 'contain' ? 'object-contain' : 'object-cover'
+                    } ${media.objectPosition || 'object-center'} group-hover:scale-[1.03] transition-transform duration-700 ease-out select-none`}
                     loading="lazy"
                   />
                 </div>
