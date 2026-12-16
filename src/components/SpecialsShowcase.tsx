@@ -1,15 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  SPECIALS_DATA,
-  MIXED_SHOWCASE_MEDIA,
-  SpecialItem,
-  SpecialMedia,
-} from '../data/specialsData';
+import { SPECIALS_DATA, SpecialItem, SpecialMedia } from '../data/specialsData';
 import { ChevronLeft, ChevronRight, X, Instagram, ArrowUpRight } from 'lucide-react';
 
-function AnimatedSpecialSpread({
+function SpecialSection({
   item,
   reverse = false,
   onInspectPhoto,
@@ -103,12 +98,22 @@ function AnimatedSpecialSpread({
     touchEndX.current = null;
   };
 
+  // Repeat unit cleanly so marquee seamlessly fills wide desktop viewports without gaps
+  const ribbonUnit =
+    item.ribbonMedia.length > 0 && item.ribbonMedia.length < 5
+      ? [...item.ribbonMedia, ...item.ribbonMedia]
+      : item.ribbonMedia;
+  const glidingRibbon = [...ribbonUnit, ...ribbonUnit];
+
+  const isWhiteSection = reverse;
+
   return (
     <section
-      className={`w-full py-16 sm:py-24 lg:py-28 ${
-        reverse ? 'bg-white' : 'bg-[#FAF9F6] border-y border-stone-200/80'
+      className={`w-full pt-16 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 overflow-hidden ${
+        isWhiteSection ? 'bg-white' : 'bg-[#FAF9F6] border-y border-stone-200/80'
       }`}
     >
+      {/* Top 2-Column Editorial Spread */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Animated Media Frame */}
@@ -259,6 +264,66 @@ function AnimatedSpecialSpread({
           </div>
         </div>
       </div>
+
+      {/* Dedicated Gliding Showcase Ribbon Directly Below This Section */}
+      {glidingRibbon.length > 0 && (
+        <div className="mt-14 sm:mt-20 relative w-full overflow-hidden py-3 select-none">
+          <div
+            className={`pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-r ${
+              isWhiteSection
+                ? 'from-white via-white/80 to-transparent'
+                : 'from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent'
+            }`}
+          />
+          <div
+            className={`pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-l ${
+              isWhiteSection
+                ? 'from-white via-white/80 to-transparent'
+                : 'from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent'
+            }`}
+          />
+
+          <div className="animate-infiniteReel flex items-center space-x-5 sm:space-x-7 px-4">
+            {glidingRibbon.map((media, idx) =>
+              media.type === 'video' ? (
+                <a
+                  key={`${media.url}-${idx}`}
+                  href={media.instagramUrl || 'https://www.instagram.com/district7kochi'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative h-[280px] sm:h-[380px] md:h-[420px] aspect-[9/16] shrink-0 rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
+                >
+                  <video
+                    src={media.url}
+                    poster={media.poster}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/45 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-80 group-hover:opacity-100 transition-opacity">
+                    <Instagram className="w-3.5 h-3.5" />
+                  </div>
+                </a>
+              ) : (
+                <div
+                  key={`${media.url}-${idx}`}
+                  onClick={() => onInspectPhoto(media)}
+                  className="group relative h-[280px] sm:h-[380px] md:h-[420px] shrink-0 rounded-2xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in p-2"
+                >
+                  <img
+                    src={media.url}
+                    alt={media.alt}
+                    className="h-full w-auto max-w-none object-contain rounded-xl select-none"
+                    loading="lazy"
+                  />
+                </div>
+              )
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -266,69 +331,17 @@ function AnimatedSpecialSpread({
 export default function SpecialsShowcase() {
   const [lightboxPhoto, setLightboxPhoto] = useState<SpecialMedia | null>(null);
   const activeItems = SPECIALS_DATA.filter((item) => item.isActive);
-  const glidingMedia = [...MIXED_SHOWCASE_MEDIA, ...MIXED_SHOWCASE_MEDIA];
 
   return (
     <div className="w-full">
-      {/* Main Alternating Animated Spreads */}
       {activeItems.map((item, idx) => (
-        <AnimatedSpecialSpread
+        <SpecialSection
           key={item.id}
           item={item}
           reverse={idx % 2 === 1}
           onInspectPhoto={(media) => setLightboxPhoto(media)}
         />
       ))}
-
-      {/* Mixed Continuous Gliding Showcase Ribbon (Unique Photos + Reels, Zero Repetition) */}
-      {MIXED_SHOWCASE_MEDIA.length > 0 && (
-        <section className="py-16 sm:py-24 max-w-full overflow-hidden bg-[#FAF9F6] border-t border-stone-200/80">
-          <div className="relative w-full overflow-hidden py-2 select-none">
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-r from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent" />
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-l from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent" />
-
-            <div className="animate-infiniteReel flex items-center space-x-5 sm:space-x-7 px-4">
-              {glidingMedia.map((media, idx) =>
-                media.type === 'video' ? (
-                  <a
-                    key={`${media.url}-${idx}`}
-                    href={media.instagramUrl || 'https://www.instagram.com/district7kochi'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative h-[280px] sm:h-[380px] md:h-[430px] aspect-[9/16] shrink-0 rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
-                  >
-                    <video
-                      src={media.url}
-                      poster={media.poster}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/45 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-80 group-hover:opacity-100 transition-opacity">
-                      <Instagram className="w-3.5 h-3.5" />
-                    </div>
-                  </a>
-                ) : (
-                  <div
-                    key={`${media.url}-${idx}`}
-                    onClick={() => setLightboxPhoto(media)}
-                    className="group relative h-[280px] sm:h-[380px] md:h-[430px] shrink-0 rounded-2xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in p-2"
-                  >
-                    <img
-                      src={media.url}
-                      alt={media.alt}
-                      className="h-full w-auto max-w-none object-contain rounded-xl select-none"
-                      loading="lazy"
-                    />
-                  </div>
-                )
-              )}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Clean Lightbox Modal */}
       {lightboxPhoto && (
