@@ -1,7 +1,12 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { SPECIALS_DATA, SpecialItem, SpecialMedia } from '../data/specialsData';
+import {
+  SPECIALS_DATA,
+  MIXED_SHOWCASE_MEDIA,
+  SpecialItem,
+  SpecialMedia,
+} from '../data/specialsData';
 import { ChevronLeft, ChevronRight, X, Instagram, ArrowUpRight } from 'lucide-react';
 
 function AnimatedSpecialSpread({
@@ -106,7 +111,7 @@ function AnimatedSpecialSpread({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Mixed Auto-Animated Media Frame (Photos + Reels Seamless Flow) */}
+          {/* Animated Media Frame */}
           <div className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
             <div
               onMouseEnter={() => setIsPaused(true)}
@@ -125,7 +130,6 @@ function AnimatedSpecialSpread({
               role="region"
               aria-label={`${item.title} visual showcase`}
             >
-              {/* Sliding Track */}
               <div
                 className={`flex w-full h-full ${
                   disableTransition
@@ -162,10 +166,8 @@ function AnimatedSpecialSpread({
                 ))}
               </div>
 
-              {/* Subtle bottom vignette for progress bar legibility only */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent z-10" />
 
-              {/* Subtle Instagram Reel link if active slide is a reel */}
               {activeSlide.type === 'video' && activeSlide.instagramUrl && (
                 <a
                   href={activeSlide.instagramUrl}
@@ -180,7 +182,6 @@ function AnimatedSpecialSpread({
                 </a>
               )}
 
-              {/* Hover Arrows */}
               {baseMedia.length > 1 && (
                 <>
                   <button
@@ -202,7 +203,6 @@ function AnimatedSpecialSpread({
                 </>
               )}
 
-              {/* Thin Luxury Progress Bars */}
               {baseMedia.length > 1 && (
                 <div
                   className="absolute bottom-4 left-5 right-5 z-20 flex items-center space-x-1.5"
@@ -266,10 +266,11 @@ function AnimatedSpecialSpread({
 export default function SpecialsShowcase() {
   const [lightboxPhoto, setLightboxPhoto] = useState<SpecialMedia | null>(null);
   const activeItems = SPECIALS_DATA.filter((item) => item.isActive);
+  const glidingMedia = [...MIXED_SHOWCASE_MEDIA, ...MIXED_SHOWCASE_MEDIA];
 
   return (
     <div className="w-full">
-      {/* Main Alternating Animated Spreads (Zero Repeated Photos/Reels) */}
+      {/* Main Alternating Animated Spreads */}
       {activeItems.map((item, idx) => (
         <AnimatedSpecialSpread
           key={item.id}
@@ -278,6 +279,56 @@ export default function SpecialsShowcase() {
           onInspectPhoto={(media) => setLightboxPhoto(media)}
         />
       ))}
+
+      {/* Mixed Continuous Gliding Showcase Ribbon (Unique Photos + Reels, Zero Repetition) */}
+      {MIXED_SHOWCASE_MEDIA.length > 0 && (
+        <section className="py-16 sm:py-24 max-w-full overflow-hidden bg-[#FAF9F6] border-t border-stone-200/80">
+          <div className="relative w-full overflow-hidden py-2 select-none">
+            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-r from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-l from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent" />
+
+            <div className="animate-infiniteReel flex items-center space-x-5 sm:space-x-7 px-4">
+              {glidingMedia.map((media, idx) =>
+                media.type === 'video' ? (
+                  <a
+                    key={`${media.url}-${idx}`}
+                    href={media.instagramUrl || 'https://www.instagram.com/district7kochi'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative h-[280px] sm:h-[380px] md:h-[430px] aspect-[9/16] shrink-0 rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
+                  >
+                    <video
+                      src={media.url}
+                      poster={media.poster}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/45 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-80 group-hover:opacity-100 transition-opacity">
+                      <Instagram className="w-3.5 h-3.5" />
+                    </div>
+                  </a>
+                ) : (
+                  <div
+                    key={`${media.url}-${idx}`}
+                    onClick={() => setLightboxPhoto(media)}
+                    className="group relative h-[280px] sm:h-[380px] md:h-[430px] shrink-0 rounded-2xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in p-2"
+                  >
+                    <img
+                      src={media.url}
+                      alt={media.alt}
+                      className="h-full w-auto max-w-none object-contain rounded-xl select-none"
+                      loading="lazy"
+                    />
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Clean Lightbox Modal */}
       {lightboxPhoto && (

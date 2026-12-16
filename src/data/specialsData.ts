@@ -39,23 +39,8 @@ export const SPECIALS_DATA: SpecialItem[] = [
       },
       {
         type: 'image',
-        url: '/specials/plum-cake/plum-cake-whole-overhead.jpg',
-        alt: 'Whole slow-baked Exotic Plum Cake garnished for the season',
-      },
-      {
-        type: 'image',
         url: '/specials/plum-cake/plum-cake-slice-notes.jpg',
         alt: 'Slice of Exotic Plum Cake showing rich fruits, nuts and spices',
-      },
-      {
-        type: 'image',
-        url: '/specials/plum-cake/plum-cake-tins-easel.jpg',
-        alt: 'District 7 Exotic Plum Cake festive gift tins',
-      },
-      {
-        type: 'image',
-        url: '/specials/plum-cake/plum-cake-display.jpg',
-        alt: 'District 7 Exotic Plum Cake festive display',
       },
     ],
     isActive: true,
@@ -78,7 +63,6 @@ export const SPECIALS_DATA: SpecialItem[] = [
       {
         type: 'video',
         url: '/specials/raclette/reels/DfzZzODpIxL.mp4',
-        poster: '/specials/raclette/raclette-pour.jpg',
         alt: 'Melted Swiss Raclette cheese melt and drizzle reel at District 7 Encore',
         instagramUrl: 'https://www.instagram.com/district7kochi/reel/DfzZzODpIxL/',
       },
@@ -90,17 +74,51 @@ export const SPECIALS_DATA: SpecialItem[] = [
       {
         type: 'video',
         url: '/specials/raclette/reels/DgPu8kFJLIT.mp4',
-        poster: '/specials/raclette/raclette-scrape-1.jpg',
         alt: 'District 7 chef presenting and scraping melted Swiss Raclette tableside',
         instagramUrl: 'https://www.instagram.com/district7kochi/reel/DgPu8kFJLIT/',
       },
-      {
-        type: 'video',
-        url: '/specials/raclette/reels/De_6v1QBRLV.mp4',
-        alt: 'Introducing Swiss Raclette at District 7 Kochi reel',
-        instagramUrl: 'https://www.instagram.com/district7kochi/reel/De_6v1QBRLV/',
-      },
     ],
     isActive: true,
+  },
+];
+
+// Mixed showcase ribbon — distinct photos & reels interleaved with zero repetition
+export const MIXED_SHOWCASE_MEDIA: SpecialMedia[] = [
+  {
+    type: 'image',
+    url: '/specials/plum-cake/plum-cake-whole-overhead.jpg',
+    alt: 'Whole slow-baked Exotic Plum Cake garnished for the season',
+  },
+  {
+    type: 'image',
+    url: '/specials/raclette/raclette-pour.jpg',
+    alt: 'Melted Swiss Raclette cheese scraped tableside onto sizzling steak',
+  },
+  {
+    type: 'image',
+    url: '/specials/plum-cake/plum-cake-tins-easel.jpg',
+    alt: 'District 7 Exotic Plum Cake festive gift tins',
+  },
+  {
+    type: 'video',
+    url: '/specials/raclette/reels/DfrvvbChDyc.mp4',
+    alt: 'Raclette wheel melting under the Swiss heater at District 7 Encore',
+    instagramUrl: 'https://www.instagram.com/district7kochi/reel/DfrvvbChDyc/',
+  },
+  {
+    type: 'image',
+    url: '/specials/plum-cake/plum-cake-display.jpg',
+    alt: 'District 7 Exotic Plum Cake festive display',
+  },
+  {
+    type: 'image',
+    url: '/specials/raclette/raclette-scrape-1.jpg',
+    alt: 'District 7 chef presenting the melted Swiss Raclette wheel tableside',
+  },
+  {
+    type: 'video',
+    url: '/specials/raclette/reels/De_6v1QBRLV.mp4',
+    alt: 'Introducing Swiss Raclette at District 7 Kochi reel',
+    instagramUrl: 'https://www.instagram.com/district7kochi/reel/De_6v1QBRLV/',
   },
 ];
