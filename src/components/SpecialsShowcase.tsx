@@ -98,13 +98,6 @@ function SpecialSection({
     touchEndX.current = null;
   };
 
-  // Repeat unit cleanly so marquee seamlessly fills wide desktop viewports without gaps
-  const ribbonUnit =
-    item.ribbonMedia.length > 0 && item.ribbonMedia.length < 5
-      ? [...item.ribbonMedia, ...item.ribbonMedia]
-      : item.ribbonMedia;
-  const glidingRibbon = [...ribbonUnit, ...ribbonUnit];
-
   const isWhiteSection = reverse;
 
   return (
@@ -265,33 +258,22 @@ function SpecialSection({
         </div>
       </div>
 
-      {/* Dedicated Gliding Showcase Ribbon Directly Below This Section */}
-      {glidingRibbon.length > 0 && (
-        <div className="mt-14 sm:mt-20 relative w-full overflow-hidden py-3 select-none">
+      {/* Dedicated Non-Repeating Showcase Row Directly Below This Section */}
+      {item.ribbonMedia.length > 0 && (
+        <div className="mt-14 sm:mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className={`pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-r ${
-              isWhiteSection
-                ? 'from-white via-white/80 to-transparent'
-                : 'from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent'
-            }`}
-          />
-          <div
-            className={`pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-l ${
-              isWhiteSection
-                ? 'from-white via-white/80 to-transparent'
-                : 'from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent'
-            }`}
-          />
-
-          <div className="animate-infiniteReel flex items-center space-x-5 sm:space-x-7 px-4">
-            {glidingRibbon.map((media, idx) =>
+            className={`grid grid-cols-1 sm:grid-cols-2 ${
+              item.ribbonMedia.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+            } gap-5 sm:gap-6`}
+          >
+            {item.ribbonMedia.map((media) =>
               media.type === 'video' ? (
                 <a
-                  key={`${media.url}-${idx}`}
+                  key={media.url}
                   href={media.instagramUrl || 'https://www.instagram.com/district7kochi'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative h-[280px] sm:h-[380px] md:h-[420px] aspect-[9/16] shrink-0 rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
+                  className="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
                 >
                   <video
                     src={media.url}
@@ -300,7 +282,7 @@ function SpecialSection({
                     loop
                     muted
                     playsInline
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/45 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-80 group-hover:opacity-100 transition-opacity">
                     <Instagram className="w-3.5 h-3.5" />
@@ -308,14 +290,14 @@ function SpecialSection({
                 </a>
               ) : (
                 <div
-                  key={`${media.url}-${idx}`}
+                  key={media.url}
                   onClick={() => onInspectPhoto(media)}
-                  className="group relative h-[280px] sm:h-[380px] md:h-[420px] shrink-0 rounded-2xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in p-2"
+                  className="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in p-2"
                 >
                   <img
                     src={media.url}
                     alt={media.alt}
-                    className="h-full w-auto max-w-none object-contain rounded-xl select-none"
+                    className="w-full h-full object-cover rounded-xl group-hover:scale-[1.03] transition-transform duration-700 ease-out select-none"
                     loading="lazy"
                   />
                 </div>

@@ -57,6 +57,11 @@ export const SPECIALS_DATA: SpecialItem[] = [
       },
       {
         type: 'image',
+        url: '/specials/plum-cake/plum-cake-hero-seal.jpg',
+        alt: 'District 7 Encore Exotic Plum Cake keepsake tin edition',
+      },
+      {
+        type: 'image',
         url: '/specials/plum-cake/plum-cake-display.jpg',
         alt: 'District 7 Exotic Plum Cake festive display',
       },
