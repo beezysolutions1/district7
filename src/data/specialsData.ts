@@ -51,4 +51,33 @@ export const SPECIALS_DATA: SpecialItem[] = [
     ],
     isActive: true,
   },
+  {
+    id: 'swiss-raclette',
+    eyebrow: 'Swiss Tradition • Limited-Time Experience',
+    title: 'Swiss Raclette',
+    subtitle: 'A little heat, a perfect melt, and a whole lot of flavour.',
+    paragraphs: [
+      'Somewhere in Switzerland, a tradition was born. Now, Kochi gets its first taste — an iconic Swiss cheese culture, brought all the way from Switzerland to Kerala for the very first time. Imported, indulgent, and unforgettable.',
+      'Our chef brings the magic of Raclette to life tableside, one delicious scrape at a time — authentic Alpine goodness with a savory, nutty finish and a golden, velvety melt. Available for a limited time only.',
+    ],
+    photos: [
+      {
+        url: '/specials/raclette/raclette-pour.jpg',
+        alt: 'Melted Swiss Raclette cheese scraped tableside onto sizzling steak at District 7 Encore',
+      },
+      {
+        url: '/specials/raclette/raclette-collab.jpg',
+        alt: 'Freshly scraped Swiss Raclette over seared steak, wedges and greens at District 7',
+      },
+      {
+        url: '/specials/raclette/raclette-scrape-2.jpg',
+        alt: 'Authentic Swiss Raclette cheese wheel melting under the raclette heater at District 7 Encore',
+      },
+      {
+        url: '/specials/raclette/raclette-scrape-1.jpg',
+        alt: 'District 7 chef presenting the melted Swiss Raclette wheel tableside',
+      },
+    ],
+    isActive: true,
+  },
 ];

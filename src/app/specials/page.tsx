@@ -4,9 +4,9 @@ import SiteFooter from '../../components/SiteFooter';
 import SpecialsShowcase from '../../components/SpecialsShowcase';
 
 export const metadata = {
-  title: 'Specials & Events — Exotic Plum Cake | District 7 Kochi',
+  title: 'Specials & Events — Exotic Plum Cake & Swiss Raclette | District 7 Kochi',
   description:
-    'Discover District 7 specials, seasonal creations, and our limited-batch Exotic Plum Cake in Kadavanthra & Vyttila, Kochi.',
+    'Discover District 7 specials, seasonal creations, our limited-batch Exotic Plum Cake, and Kochi’s first Swiss Raclette experience in Kadavanthra & Vyttila.',
 };
 
 export default function SpecialsPage() {

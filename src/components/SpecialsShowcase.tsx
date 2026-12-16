@@ -6,9 +6,11 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 function AnimatedSpecialSpread({
   item,
+  reverse = false,
   onInspectPhoto,
 }: {
   item: SpecialItem;
+  reverse?: boolean;
   onInspectPhoto: (photo: SpecialPhoto) => void;
 }) {
   const basePhotos = item.photos;
@@ -95,11 +97,15 @@ function AnimatedSpecialSpread({
   const displayIndex = currentIndex % basePhotos.length;
 
   return (
-    <section className="w-full bg-[#FAF9F6] border-y border-stone-200/80 py-16 sm:py-24 lg:py-28">
+    <section
+      className={`w-full py-16 sm:py-24 lg:py-28 ${
+        reverse ? 'bg-white' : 'bg-[#FAF9F6] border-y border-stone-200/80'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Left 6 Cols: Smooth Auto-Animated Image Frame */}
-          <div className="lg:col-span-6">
+          {/* Smooth Auto-Animated Image Frame */}
+          <div className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
@@ -187,8 +193,8 @@ function AnimatedSpecialSpread({
             </div>
           </div>
 
-          {/* Right 6 Cols: Pure Editorial Writeup */}
-          <div className="lg:col-span-6 space-y-6 max-w-xl mx-auto lg:mx-0">
+          {/* Pure Editorial Writeup */}
+          <div className={`lg:col-span-6 space-y-6 max-w-xl mx-auto lg:mx-0 ${reverse ? 'lg:order-1' : ''}`}>
             <div className="space-y-3">
               <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-stone-400 block">
                 {item.eyebrow}
@@ -224,20 +230,21 @@ export default function SpecialsShowcase() {
   return (
     <div className="w-full">
       {/* Main Animated Image + Writeup Spread(s) */}
-      {activeItems.map((item) => (
+      {activeItems.map((item, idx) => (
         <AnimatedSpecialSpread
           key={item.id}
           item={item}
+          reverse={idx % 2 === 1}
           onInspectPhoto={(photo) => setLightboxPhoto(photo)}
         />
       ))}
 
       {/* Continuous Animated Photo Ribbon — Pure Photography Only */}
       {allPhotos.length > 0 && (
-        <section className="py-16 sm:py-24 max-w-full overflow-hidden bg-white">
+        <section className="py-16 sm:py-24 max-w-full overflow-hidden bg-[#FAF9F6] border-t border-stone-200/80">
           <div className="relative w-full overflow-hidden py-2 select-none">
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-r from-white via-white/80 to-transparent" />
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-l from-white via-white/80 to-transparent" />
+            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-r from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 z-10 bg-gradient-to-l from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent" />
 
             <div className="animate-infiniteReel flex items-center space-x-5 sm:space-x-7 px-4">
               {glidingPhotos.map((photo, idx) => (
