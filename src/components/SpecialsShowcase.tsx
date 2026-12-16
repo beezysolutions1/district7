@@ -108,9 +108,9 @@ function SpecialSection({
     >
       {/* Top 2-Column Editorial Spread */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
-          {/* Symmetrical Editorial Frame (Compact 3:4 on mobile, 2:3 380x570 on desktop) */}
-          <div className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
+          {/* Symmetrical Column-Aligned Portrait Frame */}
+          <div className={`lg:col-span-5 ${reverse ? 'lg:order-2' : ''}`}>
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
@@ -122,7 +122,7 @@ function SpecialSection({
                   onInspectPhoto(activeSlide);
                 }
               }}
-              className={`relative aspect-[3/4] sm:aspect-[2/3] max-w-[300px] sm:max-w-[360px] lg:max-w-[380px] mx-auto rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
+              className={`relative w-full max-w-md mx-auto lg:max-w-none aspect-[4/5] rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
                 activeSlide.type === 'image' ? 'cursor-zoom-in' : ''
               }`}
               role="region"
@@ -237,8 +237,8 @@ function SpecialSection({
 
           {/* Pure Editorial Writeup */}
           <div
-            className={`lg:col-span-6 space-y-4 sm:space-y-6 max-w-xl mx-auto lg:mx-0 ${
-              reverse ? 'lg:order-1' : ''
+            className={`lg:col-span-7 space-y-4 sm:space-y-6 max-w-xl mx-auto lg:max-w-none ${
+              reverse ? 'lg:order-1 lg:pr-8' : 'lg:pl-8'
             }`}
           >
             <div className="space-y-2 sm:space-y-3">

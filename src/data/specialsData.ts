@@ -87,7 +87,7 @@ export const SPECIALS_DATA: SpecialItem[] = [
         type: 'image',
         url: '/specials/raclette/raclette-collab.jpg',
         alt: 'Freshly scraped Swiss Raclette over seared steak, wedges and greens at District 7',
-        objectPosition: 'object-bottom',
+        objectPosition: 'object-[50%_82%]',
       },
     ],
     ribbonMedia: [
