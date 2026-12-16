@@ -111,25 +111,41 @@ function SpecialSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Animated Media Frame */}
           <div className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
-            <div
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              onClick={() => {
-                if (activeSlide.type === 'image') {
-                  onInspectPhoto(activeSlide);
-                }
-              }}
-              className={`relative mx-auto rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
-                item.frameAspect === '9/16'
-                  ? 'aspect-[9/16] max-w-[330px] sm:max-w-[360px]'
-                  : 'aspect-[4/5] max-w-lg'
-              } ${activeSlide.type === 'image' ? 'cursor-zoom-in' : ''}`}
-              role="region"
-              aria-label={`${item.title} visual showcase`}
-            >
+            {baseMedia.length === 1 ? (
+              <div
+                onClick={() => {
+                  if (activeSlide.type === 'image') {
+                    onInspectPhoto(activeSlide);
+                  }
+                }}
+                className="w-fit mx-auto rounded-2xl overflow-hidden bg-white p-2 border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] group cursor-zoom-in"
+              >
+                <img
+                  src={activeSlide.url}
+                  alt={activeSlide.alt}
+                  className="h-[420px] sm:h-[520px] w-auto max-w-full object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                />
+              </div>
+            ) : (
+              <div
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+                onClick={() => {
+                  if (activeSlide.type === 'image') {
+                    onInspectPhoto(activeSlide);
+                  }
+                }}
+                className={`relative mx-auto rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
+                  item.frameAspect === '9/16'
+                    ? 'aspect-[9/16] max-w-[330px] sm:max-w-[360px]'
+                    : 'aspect-[2/3] max-w-[340px] sm:max-w-[380px]'
+                } ${activeSlide.type === 'image' ? 'cursor-zoom-in' : ''}`}
+                role="region"
+                aria-label={`${item.title} visual showcase`}
+              >
               <div
                 className={`flex w-full h-full ${
                   disableTransition
@@ -228,7 +244,8 @@ function SpecialSection({
                   ))}
                 </div>
               )}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Pure Editorial Writeup */}
@@ -262,7 +279,11 @@ function SpecialSection({
 
       {/* Dedicated Non-Repeating Showcase Row Directly Below This Section */}
       {item.ribbonMedia.length > 0 && (
-        <div className="mt-14 sm:mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          className={`mt-14 sm:mt-20 mx-auto px-4 sm:px-6 lg:px-8 ${
+            item.frameAspect === '9/16' ? 'max-w-5xl' : 'max-w-7xl'
+          }`}
+        >
           <div
             className={`grid grid-cols-1 sm:grid-cols-2 ${
               item.ribbonMedia.length === 3 || item.ribbonMedia.length === 6
@@ -277,7 +298,9 @@ function SpecialSection({
                   href={media.instagramUrl || 'https://www.instagram.com/district7kochi'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
+                  className={`group relative rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 ${
+                    item.frameAspect === '9/16' ? 'aspect-[9/16]' : 'aspect-[4/5]'
+                  }`}
                 >
                   <video
                     src={media.url}
@@ -296,7 +319,9 @@ function SpecialSection({
                 <div
                   key={media.url}
                   onClick={() => onInspectPhoto(media)}
-                  className="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in p-2"
+                  className={`group relative rounded-2xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in p-2 ${
+                    item.frameAspect === '9/16' ? 'aspect-[9/16]' : 'aspect-[4/5]'
+                  }`}
                 >
                   <img
                     src={media.url}
