@@ -102,14 +102,14 @@ function SpecialSection({
 
   return (
     <section
-      className={`w-full py-16 sm:py-24 lg:py-28 overflow-hidden ${
+      className={`w-full py-12 sm:py-20 lg:py-28 overflow-hidden ${
         isWhiteSection ? 'bg-white' : 'bg-[#FAF9F6] border-y border-stone-200/80'
       }`}
     >
       {/* Top 2-Column Editorial Spread */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Symmetrical Editorial Frame (380px x 570px 2:3 Portrait) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
+          {/* Symmetrical Editorial Frame (Compact 3:4 on mobile, 2:3 380x570 on desktop) */}
           <div className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
             <div
               onMouseEnter={() => setIsPaused(true)}
@@ -122,7 +122,7 @@ function SpecialSection({
                   onInspectPhoto(activeSlide);
                 }
               }}
-              className={`relative aspect-[2/3] max-w-[340px] sm:max-w-[380px] mx-auto rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
+              className={`relative aspect-[3/4] sm:aspect-[2/3] max-w-[300px] sm:max-w-[360px] lg:max-w-[380px] mx-auto rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
                 activeSlide.type === 'image' ? 'cursor-zoom-in' : ''
               }`}
               role="region"
@@ -237,25 +237,25 @@ function SpecialSection({
 
           {/* Pure Editorial Writeup */}
           <div
-            className={`lg:col-span-6 space-y-6 max-w-xl mx-auto lg:mx-0 ${
+            className={`lg:col-span-6 space-y-4 sm:space-y-6 max-w-xl mx-auto lg:mx-0 ${
               reverse ? 'lg:order-1' : ''
             }`}
           >
-            <div className="space-y-3">
-              <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-stone-400 block">
+            <div className="space-y-2 sm:space-y-3">
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] sm:tracking-[0.3em] font-medium text-stone-400 block">
                 {item.eyebrow}
               </span>
               <h2 className="font-playfair text-3xl sm:text-5xl text-neutral-900 font-normal tracking-tight leading-[1.12]">
                 {item.title}
               </h2>
-              <p className="font-playfair text-lg sm:text-xl text-stone-500 italic font-normal">
+              <p className="font-playfair text-base sm:text-xl text-stone-500 italic font-normal">
                 {item.subtitle}
               </p>
             </div>
 
             <div className="w-12 h-px bg-stone-300" />
 
-            <div className="space-y-4 text-stone-600 text-base sm:text-lg leading-relaxed font-light">
+            <div className="space-y-3.5 sm:space-y-4 text-stone-600 text-[15px] sm:text-lg leading-relaxed font-light">
               {item.paragraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
@@ -264,15 +264,15 @@ function SpecialSection({
         </div>
       </div>
 
-      {/* Uniform 4-Column Non-Repeating Showcase Row Directly Below */}
+      {/* Responsive Showcase Grid Directly Below (2-col on mobile, 4-col on desktop) */}
       {item.ribbonMedia.length > 0 && (
-        <div className="mt-14 sm:mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mt-10 sm:mt-16 lg:mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className={`grid grid-cols-1 sm:grid-cols-2 ${
+            className={`grid grid-cols-2 ${
               item.ribbonMedia.length === 3 || item.ribbonMedia.length === 6
                 ? 'lg:grid-cols-3'
                 : 'lg:grid-cols-4'
-            } gap-5 sm:gap-6`}
+            } gap-3 sm:gap-5 lg:gap-6`}
           >
             {item.ribbonMedia.map((media) =>
               media.type === 'video' ? (
@@ -281,7 +281,7 @@ function SpecialSection({
                   href={media.instagramUrl || 'https://www.instagram.com/district7kochi'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
+                  className="group relative aspect-[4/5] rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-950 border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
                 >
                   <video
                     src={media.url}
@@ -292,15 +292,15 @@ function SpecialSection({
                     playsInline
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/45 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-80 group-hover:opacity-100 transition-opacity">
-                    <Instagram className="w-3.5 h-3.5" />
+                  <div className="absolute top-2 right-2 sm:top-3 sm:right-3 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-black/45 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-80 group-hover:opacity-100 transition-opacity">
+                    <Instagram className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </div>
                 </a>
               ) : (
                 <div
                   key={media.url}
                   onClick={() => onInspectPhoto(media)}
-                  className={`group relative aspect-[4/5] rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in ${
+                  className={`group relative aspect-[4/5] rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 cursor-zoom-in ${
                     media.bgClass || 'bg-neutral-950'
                   }`}
                 >
