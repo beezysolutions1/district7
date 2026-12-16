@@ -99,10 +99,10 @@ export const SPECIALS_DATA: SpecialItem[] = [
       },
       {
         type: 'video',
-        url: '/specials/raclette/reels/DfzZzODpIxL.mp4',
-        poster: '/specials/raclette/raclette-pour.jpg',
-        alt: 'Melted Swiss Raclette cheese melt and drizzle reel at District 7 Encore',
-        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DfzZzODpIxL/',
+        url: '/specials/raclette/reels/DgPu8kFJLIT.mp4',
+        poster: '/specials/raclette/raclette-scrape-1.jpg',
+        alt: 'District 7 chef presenting and scraping melted Swiss Raclette tableside',
+        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DgPu8kFJLIT/',
       },
       {
         type: 'image',
@@ -112,10 +112,9 @@ export const SPECIALS_DATA: SpecialItem[] = [
       },
       {
         type: 'video',
-        url: '/specials/raclette/reels/DgPu8kFJLIT.mp4',
-        poster: '/specials/raclette/raclette-scrape-1.jpg',
-        alt: 'District 7 chef presenting and scraping melted Swiss Raclette tableside',
-        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DgPu8kFJLIT/',
+        url: '/specials/raclette/reels/De_6v1QBRLV.mp4',
+        alt: 'Introducing Swiss Raclette at District 7 Kochi reel',
+        instagramUrl: 'https://www.instagram.com/district7kochi/reel/De_6v1QBRLV/',
       },
     ],
     isActive: true,
