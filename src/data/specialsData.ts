@@ -12,6 +12,7 @@ export interface SpecialItem {
   title: string;
   subtitle: string;
   paragraphs: string[];
+  frameAspect?: '4/5' | '9/16';
   media: SpecialMedia[];
   ribbonMedia: SpecialMedia[];
   isActive: boolean;
@@ -77,11 +78,12 @@ export const SPECIALS_DATA: SpecialItem[] = [
       'Somewhere in Switzerland, a tradition was born. Now, Kochi gets its first taste — an iconic Swiss cheese culture, brought all the way from Switzerland to Kerala for the very first time. Imported, indulgent, and unforgettable.',
       'Our chef brings the magic of Raclette to life tableside, one delicious scrape at a time — authentic Alpine goodness with a savory, nutty finish and a golden, velvety melt. Available for a limited time only.',
     ],
+    frameAspect: '9/16',
     media: [
       {
         type: 'image',
-        url: '/specials/raclette/raclette-pour.jpg',
-        alt: 'Melted Swiss Raclette cheese scraped tableside onto sizzling steak at District 7 Encore',
+        url: '/specials/raclette/raclette-collab.jpg',
+        alt: 'Freshly scraped Swiss Raclette over seared steak, wedges and greens at District 7',
       },
     ],
     ribbonMedia: [
@@ -94,14 +96,15 @@ export const SPECIALS_DATA: SpecialItem[] = [
       },
       {
         type: 'image',
-        url: '/specials/raclette/raclette-collab.jpg',
-        alt: 'Freshly scraped Swiss Raclette over seared steak, wedges and greens at District 7',
+        url: '/specials/raclette/raclette-pour.jpg',
+        alt: 'Melted Swiss Raclette cheese scraped tableside onto sizzling steak at District 7 Encore',
       },
       {
         type: 'video',
-        url: '/specials/raclette/reels/DfzZzODpIxL.mp4',
-        alt: 'Melted Swiss Raclette cheese melt and drizzle reel at District 7 Encore',
-        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DfzZzODpIxL/',
+        url: '/specials/raclette/reels/DfrvvbChDyc.mp4',
+        poster: '/specials/raclette/raclette-scrape-2.jpg',
+        alt: 'Raclette wheel melting under the Swiss heater at District 7 Encore',
+        instagramUrl: 'https://www.instagram.com/district7kochi/reel/DfrvvbChDyc/',
       },
       {
         type: 'image',

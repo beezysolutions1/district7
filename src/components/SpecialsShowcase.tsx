@@ -122,9 +122,11 @@ function SpecialSection({
                   onInspectPhoto(activeSlide);
                 }
               }}
-              className={`relative aspect-[4/5] max-w-lg mx-auto rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
-                activeSlide.type === 'image' ? 'cursor-zoom-in' : ''
-              }`}
+              className={`relative mx-auto rounded-2xl overflow-hidden border border-stone-200/90 shadow-lg shadow-neutral-900/[0.06] bg-neutral-950 group select-none touch-pan-y ${
+                item.frameAspect === '9/16'
+                  ? 'aspect-[9/16] max-w-[330px] sm:max-w-[360px]'
+                  : 'aspect-[4/5] max-w-lg'
+              } ${activeSlide.type === 'image' ? 'cursor-zoom-in' : ''}`}
               role="region"
               aria-label={`${item.title} visual showcase`}
             >
