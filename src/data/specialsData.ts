@@ -119,4 +119,24 @@ export const SPECIALS_DATA: SpecialItem[] = [
     ],
     isActive: true,
   },
+  {
+    id: 'herb-roasted-chicken-feast',
+    eyebrow: 'Christmas Table Classic • Limited Quantity',
+    title: 'Herb Roasted Chicken Feast',
+    subtitle: 'A Christmas table classic, roasted to perfection.',
+    paragraphs: [
+      'Our Herb Roasted Chicken Feast comes with rich au jus gravy, butter-baked veggies, roasted potatoes, cranberry dip, focaccia, coleslaw & grilled tomatoes.',
+      'Perfect for 3-4 people to gather, share, and celebrate. Limited Quantity Only. Preorder Now!',
+    ],
+    media: [
+      {
+        type: 'image',
+        url: '/specials/roast-chicken/roast-chicken-feast.jpg',
+        alt: 'District 7 Herb Roasted Chicken Feast with rosemary, roasted vegetables and au jus',
+        objectPosition: 'object-center',
+      },
+    ],
+    ribbonMedia: [],
+    isActive: true,
+  },
 ];
