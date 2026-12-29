@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ScrollToTop from "../components/ScrollToTop";
+import { LOCATIONS } from "../data/locationsData";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://d7ventures.com"),
@@ -81,16 +82,16 @@ const localBusinessSchema = {
       servesCuisine: ["Steaks", "Continental", "Pan-Asian", "Fine Dining", "Molecular Gastronomy"],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Ozone Greens, Jawahar Nagar, Kadavanthra",
+        streetAddress: LOCATIONS.kadavanthra.streetAddress,
         addressLocality: "Kochi",
         addressRegion: "Kerala",
-        postalCode: "682020",
+        postalCode: LOCATIONS.kadavanthra.postalCode,
         addressCountry: "IN",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 9.9674,
-        longitude: 76.2999,
+        latitude: LOCATIONS.kadavanthra.geo.latitude,
+        longitude: LOCATIONS.kadavanthra.geo.longitude,
       },
       openingHoursSpecification: [
         {
@@ -113,16 +114,16 @@ const localBusinessSchema = {
       servesCuisine: ["Steaks", "Sizzlers", "Burgers", "Loaded Fries", "Pastas", "Pan-Asian"],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Near Mobility Hub, Vyttila",
+        streetAddress: LOCATIONS.vyttila.streetAddress,
         addressLocality: "Kochi",
         addressRegion: "Kerala",
-        postalCode: "682019",
+        postalCode: LOCATIONS.vyttila.postalCode,
         addressCountry: "IN",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 9.9688,
-        longitude: 76.3195,
+        latitude: LOCATIONS.vyttila.geo.latitude,
+        longitude: LOCATIONS.vyttila.geo.longitude,
       },
       openingHoursSpecification: [
         {
@@ -145,16 +146,16 @@ const localBusinessSchema = {
       servesCuisine: ["French Patisserie", "Custom Cakes", "Cheesecakes", "Desserts"],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Ozone Greens, Jawahar Nagar, Kadavanthra",
+        streetAddress: LOCATIONS.kadavanthra.streetAddress,
         addressLocality: "Kochi",
         addressRegion: "Kerala",
-        postalCode: "682020",
+        postalCode: LOCATIONS.kadavanthra.postalCode,
         addressCountry: "IN",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 9.9674,
-        longitude: 76.2999,
+        latitude: LOCATIONS.kadavanthra.geo.latitude,
+        longitude: LOCATIONS.kadavanthra.geo.longitude,
       },
     },
   ],

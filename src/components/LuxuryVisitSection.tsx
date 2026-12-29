@@ -2,51 +2,9 @@
 
 import React, { useState } from 'react';
 import { ArrowUpRight, Clock, MapPin, Phone, Navigation } from 'lucide-react';
+import { LOCATIONS, HubLocation } from '../data/locationsData';
 
-interface HubData {
-  id: 'kadavanthra' | 'vyttila';
-  number: string;
-  neighborhood: string;
-  name: string;
-  subtitle: string;
-  address: string;
-  hours: string;
-  shortHours: string;
-  phone: string;
-  mapEmbedUrl: string;
-  directionsUrl: string;
-}
-
-const hubs: HubData[] = [
-  {
-    id: 'kadavanthra',
-    number: '01',
-    neighborhood: 'Kadavanthra, Kochi',
-    name: 'District 7 Encore & Dulce',
-    subtitle: 'Fine dining, Pan-Asian delicacies & Parisian patisserie.',
-    address: 'Ozone Greens, Jawahar Nagar, Kadavanthra, Kochi 682020',
-    hours: 'Open Daily: 12:00 PM – 2:00 AM',
-    shortHours: 'Till 2:00 AM',
-    phone: '+91 7736 030 777',
-    mapEmbedUrl:
-      'https://maps.google.com/maps?q=District%207%20Encore%20Kadavanthra%20Kochi&t=&z=15&ie=UTF8&iwloc=&output=embed',
-    directionsUrl: 'https://maps.google.com/?q=District+7+Encore+Kadavanthra+Kochi',
-  },
-  {
-    id: 'vyttila',
-    number: '02',
-    neighborhood: 'Vyttila, Kochi',
-    name: 'District 7 Restro Cafe',
-    subtitle: 'Signature steaks, tableside sizzlers & late-night comfort.',
-    address: 'Near Mobility Hub, Vyttila, Ernakulam, Kochi 682019',
-    hours: 'Open Daily: 12:00 PM – 3:00 AM',
-    shortHours: 'Till 3:00 AM',
-    phone: '+91 7736 030 777',
-    mapEmbedUrl:
-      'https://maps.google.com/maps?q=District%207%20Restro%20Cafe%20Vyttila%20Kochi&t=&z=15&ie=UTF8&iwloc=&output=embed',
-    directionsUrl: 'https://maps.google.com/?q=District+7+Restro+Cafe+Vyttila+Kochi',
-  },
-];
+const hubs: HubLocation[] = [LOCATIONS.kadavanthra, LOCATIONS.vyttila];
 
 export default function LuxuryVisitSection() {
   const [activeId, setActiveId] = useState<'kadavanthra' | 'vyttila'>('kadavanthra');

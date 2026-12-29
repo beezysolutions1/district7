@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Phone, MapPin, Clock, ArrowUpRight, Instagram, Facebook } from 'lucide-react';
+import { LOCATIONS } from '../data/locationsData';
 
 export default function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -134,12 +135,12 @@ export default function SiteFooter() {
             <div className="space-y-1 text-xs">
               <p className="text-white font-medium">Kadavanthra Hub (Encore &amp; Dulce)</p>
               <p className="text-neutral-400 font-light">
-                Ozone Greens, Jawahar Nagar, Kadavanthra, Kochi 682020
+                {LOCATIONS.kadavanthra.address}
               </p>
-              <p className="text-neutral-400 font-light">Open Daily: 12:00 PM – 2:00 AM</p>
+              <p className="text-neutral-400 font-light">{LOCATIONS.kadavanthra.hours}</p>
               <div className="pt-0.5">
                 <a
-                  href="https://maps.google.com/?q=District+7+Encore+Kadavanthra+Kochi"
+                  href={LOCATIONS.kadavanthra.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-neutral-400 hover:text-white transition-colors inline-flex items-center space-x-1"
@@ -154,12 +155,12 @@ export default function SiteFooter() {
             <div className="space-y-1 text-xs pt-2">
               <p className="text-white font-medium">Vyttila Hub (Restro Cafe)</p>
               <p className="text-neutral-400 font-light">
-                Near Mobility Hub, Vyttila, Ernakulam, Kochi 682019
+                {LOCATIONS.vyttila.address}
               </p>
-              <p className="text-neutral-400 font-light">Open Daily: 12:00 PM – 3:00 AM</p>
+              <p className="text-neutral-400 font-light">{LOCATIONS.vyttila.hours}</p>
               <div className="pt-0.5">
                 <a
-                  href="https://maps.google.com/?q=District+7+Restro+Cafe+Vyttila+Kochi"
+                  href={LOCATIONS.vyttila.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-neutral-400 hover:text-white transition-colors inline-flex items-center space-x-1"

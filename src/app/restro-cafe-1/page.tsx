@@ -2,6 +2,7 @@ import React from 'react';
 import SiteHeader from '../../components/SiteHeader';
 import SiteFooter from '../../components/SiteFooter';
 import RestroCafeMenu from '../../components/RestroCafeMenu';
+import { LOCATIONS } from '../../data/locationsData';
 import { MapPin, Clock, Phone, Navigation, ArrowUpRight } from 'lucide-react';
 
 export const metadata = {
@@ -59,7 +60,7 @@ export default function RestroCafePage() {
               {/* Quiet Luxury Note */}
               <div className="p-6 sm:p-7 rounded-2xl bg-[#FAF9F6] border border-stone-200/80 space-y-2">
                 <span className="text-[10px] uppercase tracking-[0.25em] font-medium text-stone-400 block">
-                  Vyttila Mobility Hub
+                  NH Bypass • Vyttila
                 </span>
                 <h4 className="font-playfair text-xl text-neutral-900 font-normal">
                   Late-Night Cafe Culture • Open Till 3:00 AM
@@ -141,12 +142,12 @@ export default function RestroCafePage() {
                 <div className="space-y-3.5 text-xs sm:text-sm text-neutral-600 font-light pt-5 border-t border-neutral-200/70">
                   <div className="flex items-start space-x-3">
                     <MapPin className="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" />
-                    <span className="leading-relaxed">Near Mobility Hub, Vyttila, Ernakulam, Kochi 682019</span>
+                    <span className="leading-relaxed">{LOCATIONS.vyttila.address}</span>
                   </div>
 
                   <div className="flex items-center space-x-3">
                     <Clock className="w-4 h-4 text-neutral-800 shrink-0" />
-                    <span>Open Daily: 12:00 PM – 3:00 AM</span>
+                    <span>{LOCATIONS.vyttila.hours}</span>
                   </div>
 
                   <div className="flex items-center space-x-3">
@@ -160,7 +161,7 @@ export default function RestroCafePage() {
 
               <div>
                 <a
-                  href="https://maps.google.com/?q=District+7+Restro+Cafe+Vyttila+Kochi"
+                  href={LOCATIONS.vyttila.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-neutral-900 hover:bg-neutral-800 text-white px-6 py-3 rounded-full text-xs font-medium tracking-wide transition-colors"
@@ -176,7 +177,7 @@ export default function RestroCafePage() {
             <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[380px] lg:min-h-[420px] border-t lg:border-t-0 lg:border-l border-neutral-200/80 bg-neutral-100">
               <iframe
                 title="District 7 Restro Cafe Vyttila Google Map"
-                src="https://maps.google.com/maps?q=District%207%20Restro%20Cafe%20Vyttila%20Kochi&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                src={LOCATIONS.vyttila.mapEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

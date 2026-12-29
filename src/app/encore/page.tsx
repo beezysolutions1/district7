@@ -2,6 +2,7 @@ import React from 'react';
 import SiteHeader from '../../components/SiteHeader';
 import SiteFooter from '../../components/SiteFooter';
 import EncoreMenu from '../../components/EncoreMenu';
+import { LOCATIONS } from '../../data/locationsData';
 import { MapPin, Clock, Phone, Navigation, ArrowUpRight } from 'lucide-react';
 
 export const metadata = {
@@ -198,12 +199,12 @@ export default function EncorePage() {
                 <div className="space-y-3.5 text-xs sm:text-sm text-neutral-600 font-light pt-5 border-t border-neutral-200/70">
                   <div className="flex items-start space-x-3">
                     <MapPin className="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" />
-                    <span className="leading-relaxed">Ozone Greens, Jawahar Nagar, Kadavanthra, Kochi 682020</span>
+                    <span className="leading-relaxed">{LOCATIONS.kadavanthra.address}</span>
                   </div>
 
                   <div className="flex items-center space-x-3">
                     <Clock className="w-4 h-4 text-neutral-800 shrink-0" />
-                    <span>Open Daily: 12:00 PM – 2:00 AM</span>
+                    <span>{LOCATIONS.kadavanthra.hours}</span>
                   </div>
 
                   <div className="flex items-center space-x-3">
@@ -217,7 +218,7 @@ export default function EncorePage() {
 
               <div>
                 <a
-                  href="https://maps.google.com/?q=District+7+Encore+Kadavanthra+Kochi"
+                  href={LOCATIONS.kadavanthra.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-neutral-900 hover:bg-neutral-800 text-white px-6 py-3 rounded-full text-xs font-medium tracking-wide transition-colors"
@@ -233,7 +234,7 @@ export default function EncorePage() {
             <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[380px] lg:min-h-[420px] border-t lg:border-t-0 lg:border-l border-neutral-200/80 bg-neutral-100">
               <iframe
                 title="District 7 Encore Kadavanthra Google Map"
-                src="https://maps.google.com/maps?q=District%207%20Encore%20Kadavanthra%20Kochi&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                src={LOCATIONS.kadavanthra.mapEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
