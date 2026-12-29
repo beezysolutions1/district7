@@ -49,9 +49,9 @@ export default function CareerPage() {
         <section className="relative w-full bg-[#111111] text-white overflow-hidden">
           <div className="relative h-[48vh] min-h-[360px] w-full flex items-center justify-center">
             <img
-              src="https://img1.wsimg.com/isteam/ip/351c4fe6-4561-484e-b03d-17791075b6bf/PXL_20211113_080116683.jpg"
-              alt="Career Opportunities with the District 7 Team"
-              className="absolute inset-0 w-full h-full object-cover opacity-50 scale-100 hover:scale-105 transition-transform duration-1000 ease-out"
+              src="/images/career-hero.jpg"
+              alt="District 7 culinary chef and hospitality barista team in action"
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-55 scale-100 hover:scale-105 transition-transform duration-1000 ease-out"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/55" />
 
