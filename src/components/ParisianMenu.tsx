@@ -55,7 +55,7 @@ const dulceShowcaseImages = [
 ];
 
 export default function ParisianMenu() {
-  const airmenusUrl = 'https://airmenus.in/district7/order/Dine-In/Seasonal%20Menu?sId=1216136';
+  const airmenusUrl = 'https://airmenus.in/district7/order';
 
   return (
     <section id="menu" className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-full overflow-hidden border-t border-stone-200/80 bg-[#FAF8F5]">

@@ -84,7 +84,7 @@ export default function SiteFooter() {
               </li>
               <li className="pt-1">
                 <a
-                  href="https://airmenus.in/district7/order/Dine-In/Seasonal%20Menu?sId=1216136"
+                  href="https://airmenus.in/district7/order"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-neutral-400 hover:text-white transition-colors inline-flex items-center space-x-1"
